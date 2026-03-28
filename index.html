@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="mn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>200 Хоног 🌸</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --rose: #f2a7c3;
+    --blush: #fce4ec;
+    --deep-rose: #c2185b;
+    --cream: #fff8f9;
+    --soft-pink: #ffd6e7;
+    --text: #5a2d3a;
+    --muted: #a07080;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: linear-gradient(160deg, #fff0f5 0%, #fce4ec 50%, #ffd6e7 100%);
+    background-attachment: fixed;
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* Floating petals */
+  .petals-bg {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .petal {
+    position: absolute;
+    top: -40px;
+    font-size: 1.2rem;
+    animation: fall linear infinite;
+    opacity: 0.5;
+  }
+
+  @keyframes fall {
+    0% { transform: translateY(-40px) rotate(0deg); opacity: 0.6; }
+    100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+  }
+
+  /* Hero */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    background: transparent;
+    z-index: 1;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse at 50% 60%, rgba(242,167,195,0.25) 0%, transparent 70%);
+  }
+
+  .hero-badge {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.85rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.3s forwards;
+  }
+
+  .hero-number {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(7rem, 20vw, 14rem);
+    font-weight: 300;
+    line-height: 0.9;
+    color: var(--deep-rose);
+    position: relative;
+    opacity: 0;
+    animation: fadeUp 1s 0.6s forwards;
+  }
+
+  .hero-number span {
+    font-size: 0.28em;
+    display: block;
+    color: var(--rose);
+    letter-spacing: 0.1em;
+    margin-top: 0.2em;
+  }
+
+  .hero-subtitle {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.2rem, 3vw, 1.8rem);
+    font-style: italic;
+    color: var(--muted);
+    margin-top: 1.5rem;
+    opacity: 0;
+    animation: fadeUp 1s 0.9s forwards;
+  }
+
+  .scroll-hint {
+    position: absolute;
+    bottom: 2.5rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.3em;
+    color: var(--muted);
+    text-transform: uppercase;
+    opacity: 0;
+    animation: fadeUp 1s 1.5s forwards, bounce 2s 2.5s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(6px); }
+  }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Counter */
+  .counter-section {
+    position: relative;
+    z-index: 1;
+    padding: 4rem 2rem;
+    background: transparent;
+    text-align: center;
+  }
+
+  .counter-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.4rem, 3vw, 2rem);
+    font-weight: 300;
+    color: var(--muted);
+    margin-bottom: 2.5rem;
+    letter-spacing: 0.05em;
+  }
+
+  .counter-grid {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .counter-box {
+    background: linear-gradient(135deg, #fff0f5, #fce4ec);
+    border: 1px solid rgba(242,167,195,0.3);
+    border-radius: 16px;
+    padding: 1.5rem 2rem;
+    min-width: 130px;
+  }
+
+  .counter-box .num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    color: var(--deep-rose);
+    line-height: 1;
+  }
+
+  .counter-box .label {
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-top: 0.3rem;
+  }
+
+  /* Photo grid */
+  .section {
+    position: relative;
+    z-index: 1;
+    padding: 5rem 2rem;
+    max-width: 1000px;
+    margin: 0 auto;
+  }
+
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 4vw, 2.8rem);
+    font-weight: 300;
+    text-align: center;
+    color: var(--text);
+    margin-bottom: 0.5rem;
+  }
+
+  .section-line {
+    width: 60px;
+    height: 1px;
+    background: var(--rose);
+    margin: 1rem auto 3rem;
+  }
+
+  /* Photo placeholders */
+  .photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+
+  .photo-card {
+    aspect-ratio: 1;
+    background: linear-gradient(135deg, #fce4ec, #ffd6e7);
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    overflow: hidden;
+    position: relative;
+    border: 1px dashed rgba(194,24,91,0.2);
+  }
+
+  .photo-card:hover {
+    transform: scale(1.03);
+    box-shadow: 0 12px 40px rgba(194,24,91,0.12);
+  }
+
+  .photo-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+  }
+
+  .photo-card .placeholder-icon {
+    font-size: 2.5rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .photo-card .placeholder-text {
+    font-size: 0.75rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+  }
+
+  .photo-card input[type="file"] {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .photo-caption {
+    margin-top: 0.5rem;
+    font-size: 0.8rem;
+    color: var(--muted);
+    text-align: center;
+    font-style: italic;
+  }
+
+  .photo-wrapper { position: relative; }
+
+  /* Memories */
+  .memories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .memory-card {
+    background: white;
+    border-radius: 16px;
+    padding: 1.8rem;
+    box-shadow: 0 4px 20px rgba(194,24,91,0.07);
+    border-left: 3px solid var(--rose);
+    transition: transform 0.3s;
+  }
+
+  .memory-card:hover { transform: translateY(-4px); }
+
+  .memory-icon { font-size: 1.8rem; margin-bottom: 0.8rem; }
+
+  .memory-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    color: var(--deep-rose);
+    margin-bottom: 0.4rem;
+  }
+
+  .memory-desc {
+    font-size: 0.88rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  /* Add memory */
+  .add-memory-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: linear-gradient(135deg, #fce4ec, #ffd6e7);
+    border: 1px dashed rgba(194,24,91,0.3);
+    border-radius: 16px;
+    padding: 1.8rem;
+    cursor: pointer;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.85rem;
+    color: var(--muted);
+    letter-spacing: 0.1em;
+    transition: all 0.3s;
+  }
+
+  .add-memory-btn:hover {
+    background: linear-gradient(135deg, #ffd6e7, #fce4ec);
+    color: var(--deep-rose);
+  }
+
+  /* Love letter */
+  .letter-section {
+    background: transparent;
+    padding: 5rem 2rem;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .letter-box {
+    max-width: 600px;
+    margin: 2rem auto;
+    background: white;
+    border-radius: 20px;
+    padding: 2.5rem;
+    box-shadow: 0 8px 40px rgba(194,24,91,0.1);
+    position: relative;
+  }
+
+  .letter-box::before {
+    content: '❝';
+    position: absolute;
+    top: -0.5rem;
+    left: 1.5rem;
+    font-size: 4rem;
+    color: var(--soft-pink);
+    font-family: 'Cormorant Garamond', serif;
+    line-height: 1;
+  }
+
+  .letter-text {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.2rem;
+    font-style: italic;
+    color: var(--text);
+    line-height: 1.9;
+    padding-top: 1rem;
+    min-height: 120px;
+  }
+
+  .letter-text[contenteditable="true"]:empty::before {
+    content: 'Энд хайрын мессеж бичнэ үү... ✨';
+    color: var(--muted);
+  }
+
+  .letter-text[contenteditable="true"]:focus {
+    outline: none;
+  }
+
+  .edit-hint {
+    font-size: 0.75rem;
+    color: var(--muted);
+    margin-top: 1rem;
+    letter-spacing: 0.1em;
+  }
+
+  /* Date proposal */
+  .proposal-section {
+    position: relative;
+    z-index: 1;
+    padding: 6rem 2rem;
+    text-align: center;
+    background: transparent;
+  }
+
+  .proposal-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(1.8rem, 5vw, 3rem);
+    font-weight: 300;
+    color: var(--text);
+    margin-bottom: 1rem;
+  }
+
+  .proposal-sub {
+    font-size: 1rem;
+    color: var(--muted);
+    margin-bottom: 3rem;
+  }
+
+  .proposal-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    position: relative;
+    min-height: 80px;
+  }
+
+  .btn-yes {
+    background: linear-gradient(135deg, var(--rose), var(--deep-rose));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    padding: 1rem 2.5rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+    box-shadow: 0 6px 20px rgba(194,24,91,0.3);
+  }
+
+  .btn-yes:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba(194,24,91,0.4);
+  }
+
+  .btn-no {
+    background: white;
+    color: var(--text);
+    border: 2px solid var(--rose);
+    border-radius: 50px;
+    padding: 1rem 2.5rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.3rem;
+    cursor: pointer;
+    position: relative;
+    transition: all 0.3s;
+    white-space: nowrap;
+    box-shadow: 0 4px 14px rgba(242,167,195,0.3);
+  }
+
+  .btn-no:hover {
+    background: var(--blush);
+  }
+
+  .proposal-response {
+    display: none;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2rem;
+    font-style: italic;
+    color: var(--deep-rose);
+    animation: fadeUp 0.8s forwards;
+  }
+
+  /* Footer */
+  footer {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    padding: 3rem 2rem;
+    background: transparent;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.1rem;
+    font-style: italic;
+    color: var(--muted);
+  }
+
+  /* Modal */
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(90,45,58,0.5);
+    z-index: 100;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: white;
+    border-radius: 20px;
+    padding: 2rem;
+    max-width: 420px;
+    width: 90%;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+  }
+
+  .modal h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    color: var(--text);
+    margin-bottom: 1rem;
+  }
+
+  .modal input, .modal textarea {
+    width: 100%;
+    padding: 0.8rem 1rem;
+    border: 1px solid rgba(160,112,128,0.3);
+    border-radius: 10px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.9rem;
+    color: var(--text);
+    margin-bottom: 0.8rem;
+    background: var(--cream);
+    outline: none;
+  }
+
+  .modal textarea { min-height: 80px; resize: vertical; }
+
+  .modal-emoji-row {
+    display: flex;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+    margin-bottom: 1rem;
+  }
+
+  .emoji-btn {
+    padding: 0.4rem 0.6rem;
+    border: 1px solid rgba(160,112,128,0.2);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.2rem;
+    background: var(--cream);
+    transition: background 0.2s;
+  }
+
+  .emoji-btn:hover { background: var(--blush); }
+
+  .modal-actions {
+    display: flex;
+    gap: 0.8rem;
+    justify-content: flex-end;
+    margin-top: 0.5rem;
+  }
+
+  .btn-cancel {
+    padding: 0.7rem 1.5rem;
+    border: 1px solid rgba(160,112,128,0.3);
+    border-radius: 50px;
+    background: transparent;
+    color: var(--muted);
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+
+  .btn-save {
+    padding: 0.7rem 1.5rem;
+    border: none;
+    border-radius: 50px;
+    background: linear-gradient(135deg, var(--rose), var(--deep-rose));
+    color: white;
+    cursor: pointer;
+    font-size: 0.9rem;
+  }
+
+  /* Hearts animation on yes */
+  .heart-burst {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 200;
+    display: none;
+  }
+
+  .heart-burst.active { display: block; }
+
+  .fly-heart {
+    position: absolute;
+    font-size: 2rem;
+    animation: flyUp 2s ease-out forwards;
+  }
+
+  @keyframes flyUp {
+    0% { transform: translateY(0) scale(0.5); opacity: 1; }
+    100% { transform: translateY(-300px) scale(1.5); opacity: 0; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating petals -->
+<div class="petals-bg" id="petals"></div>
+
+<!-- Heart burst -->
+<div class="heart-burst" id="heartBurst"></div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-badge">✦ Хамтдаа өнгөрүүлсэн ✦</div>
+  <div class="hero-number">
+    200
+    <span>хоног</span>
+  </div>
+  <div class="hero-subtitle">Чамтай байсан 200 хоног миний хамгийн гоё хоногууд...</div>
+</section>
+
+<!-- COUNTER -->
+<section class="counter-section">
+  <h2>Бид хамтдаа...</h2>
+  <div class="counter-grid">
+    <div class="counter-box">
+      <div class="num" id="cDays">200</div>
+      <div class="label">Хоног</div>
+    </div>
+    <div class="counter-box">
+      <div class="num" id="cHours">0</div>
+      <div class="label">Цаг</div>
+    </div>
+    <div class="counter-box">
+      <div class="num" id="cMinutes">0</div>
+      <div class="label">Минут</div>
+    </div>
+    <div class="counter-box">
+      <div class="num" id="cSeconds">0</div>
+      <div class="label">Секунд</div>
+    </div>
+  </div>
+</section>
+
+<!-- PHOTOS -->
+<section class="section">
+  <h2 class="section-title">Хамтдаа авсан зургууд 📸</h2>
+  <div class="section-line"></div>
+  <div class="photo-grid" id="photoGrid">
+    <div class="photo-wrapper">
+      <div class="photo-card" id="slot0">
+        <input type="file" accept="image/*" onchange="loadPhoto(this, 0)">
+        <div class="placeholder-icon">🌸</div>
+        <div class="placeholder-text">Зураг нэмэх</div>
+      </div>
+    </div>
+    <div class="photo-wrapper">
+      <div class="photo-card" id="slot1">
+        <input type="file" accept="image/*" onchange="loadPhoto(this, 1)">
+        <div class="placeholder-icon">💕</div>
+        <div class="placeholder-text">Зураг нэмэх</div>
+      </div>
+    </div>
+    <div class="photo-wrapper">
+      <div class="photo-card" id="slot2">
+        <input type="file" accept="image/*" onchange="loadPhoto(this, 2)">
+        <div class="placeholder-icon">🌷</div>
+        <div class="placeholder-text">Зураг нэмэх</div>
+      </div>
+    </div>
+    <div class="photo-wrapper">
+      <div class="photo-card" id="slot3">
+        <input type="file" accept="image/*" onchange="loadPhoto(this, 3)">
+        <div class="placeholder-icon">✨</div>
+        <div class="placeholder-text">Зураг нэмэх</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MEMORIES -->
+<section class="section">
+  <h2 class="section-title">Хамтдаа байсан дурсамжууд 🎀</h2>
+  <div class="section-line"></div>
+  <div class="memories-grid" id="memoriesGrid">
+    <div class="memory-card">
+      <div class="memory-icon">🎵</div>
+      <div class="memory-title">Хамт үзсэн тоглолт</div>
+      <div class="memory-desc">Үзэхийн өмнө хамт явсан тэр шөнө... Чамтай байхад бүх зүйл онцгой санагддаг.</div>
+    </div>
+    <div class="memory-card">
+      <div class="memory-icon">☕</div>
+      <div class="memory-title">Анхны болзоо</div>
+      <div class="memory-desc">Хамт кофе уусан тэр өдрийг санаж байна уу? Тэр үеэс л чамд дурласан юм.</div>
+    </div>
+    <div class="memory-card">
+      <div class="memory-icon">🌅</div>
+      <div class="memory-title">Хамт харсан үдэш</div>
+      <div class="memory-desc">Нарны жаргалыг хамт харсан тэр орой... Амьдралд хамгийн гоё мөч байсан.</div>
+    </div>
+  </div>
+</section>
+
+<!-- LOVE LETTER -->
+<section class="letter-section">
+  <h2 class="section-title">Хайрын захиа 💌</h2>
+  <div class="section-line"></div>
+  <div class="letter-box">
+    <div class="letter-text" id="letterText" contenteditable="true"></div>
+  </div>
+</section>
+
+<!-- DATE PROPOSAL -->
+<section class="proposal-section">
+  <div class="proposal-title">Надтай болзооч? 🌹</div>
+  <div class="proposal-sub">200 хоногийн ойг тэмдэглэцгээе</div>
+  <div class="proposal-buttons" id="proposalBtns">
+    <button class="btn-yes" onclick="sayYes()">Болзоё л доо хайр 💕</button>
+    <button class="btn-no" id="noBtn" onmouseover="runAway()" onclick="runAway()">Үгүй ээ хайр нь амжкүээ🥺</button>
+  </div>
+  <div class="proposal-response" id="proposalResponse">
+    Хайр нь чамайг зөвшөөрнө гэж мэдсимаа ккэ 🤭😘
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div>🌸 Хайртайгаа байсан 200 хоног бүр гоё дурсамж болсон 🌸</div>
+  <div style="margin-top:0.5rem; font-size:0.85rem;">Цаашид ч хамт байцгаая миний үрээ</div>
+</footer>
+
+<!-- ADD MEMORY MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal">
+    <h3>🌸 Дурсамж нэмэх</h3>
+    <div class="modal-emoji-row" id="emojiRow">
+      <div class="emoji-btn" onclick="selectEmoji(this)">🌸</div>
+      <div class="emoji-btn" onclick="selectEmoji(this)">💕</div>
+      <div class="emoji-btn" onclick="selectEmoji(this)">🎵</div>
+      <div class="emoji-btn" onclick="selectEmoji(this)">🌙</div>
+      <div class="emoji-btn" onclick="selectEmoji(this)">☕</div>
+      <div class="emoji-btn" onclick="selectEmoji(this)">🎬</div>
+      <div class="emoji-btn" onclick="selectEmoji(this)">✈️</div>
+      <div class="emoji-btn" onclick="selectEmoji(this)">🍜</div>
+      <div class="emoji-btn" onclick="selectEmoji(this)">🌅</div>
+      <div class="emoji-btn" onclick="selectEmoji(this)">🎁</div>
+    </div>
+    <input type="text" id="memoryTitle" placeholder="Дурсамжийн гарчиг (жш: Анхны болзоо)">
+    <textarea id="memoryDesc" placeholder="Дэлгэрэнгүй бичнэ үү..."></textarea>
+    <div class="modal-actions">
+      <button class="btn-cancel" onclick="closeModal()">Болих</button>
+      <button class="btn-save" onclick="saveMemory()">Хадгалах 💕</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ── Petals ──
+  const emojis = ['🌸','🌷','💮','🏵️','💐'];
+  const pb = document.getElementById('petals');
+  for(let i=0;i<18;i++){
+    const p = document.createElement('div');
+    p.className='petal';
+    p.textContent = emojis[i%emojis.length];
+    p.style.left = Math.random()*100+'%';
+    p.style.animationDuration = (6+Math.random()*8)+'s';
+    p.style.animationDelay = (Math.random()*10)+'s';
+    p.style.fontSize = (0.8+Math.random()*0.8)+'rem';
+    pb.appendChild(p);
+  }
+
+  // ── Counter ──
+  // 🔧 ЭНД ОГНООГ ЗАСААРАЙ: жш "2024-09-09" гэж үерхэж эхэлсэн өдрөө бичнэ үү
+  const startDate = new Date("2025-09-14T00:00:00");
+
+  function updateCounter(){
+    const now = new Date();
+    const diff = now - startDate;
+    const totalSec = Math.floor(diff/1000);
+    const d = Math.floor(totalSec/86400);
+    const h = Math.floor((totalSec%86400)/3600);
+    const m = Math.floor((totalSec%3600)/60);
+    const s = totalSec%60;
+    document.getElementById('cDays').textContent = d;
+    document.getElementById('cHours').textContent = h;
+    document.getElementById('cMinutes').textContent = m;
+    document.getElementById('cSeconds').textContent = s;
+  }
+  updateCounter();
+  setInterval(updateCounter,1000);
+
+  // ── Photos ──
+  function loadPhoto(input, idx){
+    const file = input.files[0];
+    if(!file) return;
+    const reader = new FileReader();
+    reader.onload = e => {
+      const slot = document.getElementById('slot'+idx);
+      slot.style.border = 'none';
+      slot.innerHTML = `<img src="${e.target.result}" style="display:block;width:100%;height:100%;object-fit:cover;" />`;
+    };
+    reader.readAsDataURL(file);
+    const cap = document.getElementById('cap'+idx);
+    cap.contentEditable = 'true';
+    cap.style.cursor='text';
+  }
+
+  // Make captions editable on click
+  document.querySelectorAll('.photo-caption').forEach(cap => {
+    cap.addEventListener('click', () => {
+      cap.contentEditable = 'true';
+      cap.focus();
+    });
+  });
+
+  // ── Memory Modal ──
+  let selectedEmoji = '🌸';
+
+  function selectEmoji(el){
+    document.querySelectorAll('.emoji-btn').forEach(b=>b.style.background='');
+    el.style.background='var(--blush)';
+    selectedEmoji = el.textContent;
+  }
+
+  function openModal(){
+    document.getElementById('modalOverlay').classList.add('open');
+  }
+
+  function closeModal(){
+    document.getElementById('modalOverlay').classList.remove('open');
+    document.getElementById('memoryTitle').value='';
+    document.getElementById('memoryDesc').value='';
+  }
+
+  function saveMemory(){
+    const title = document.getElementById('memoryTitle').value.trim() || 'Дурсамж';
+    const desc = document.getElementById('memoryDesc').value.trim() || '';
+    const grid = document.getElementById('memoriesGrid');
+    const addBtn = grid.querySelector('.add-memory-btn');
+    const card = document.createElement('div');
+    card.className='memory-card';
+    card.innerHTML=`
+      <div class="memory-icon">${selectedEmoji}</div>
+      <div class="memory-title">${title}</div>
+      <div class="memory-desc">${desc}</div>
+    `;
+    grid.insertBefore(card, addBtn);
+    closeModal();
+  }
+
+  // ── "No" button runs away ──
+  const noBtn = document.getElementById('noBtn');
+  const yesBtn = document.querySelector('.btn-yes');
+
+  function runAway(){
+    const sec = document.getElementById('proposalBtns');
+    const maxX = sec.offsetWidth / 2 - noBtn.offsetWidth / 2;
+    const maxY = 80;
+    const randX = (Math.random() * 2 - 1) * maxX;
+    const randY = (Math.random() * 2 - 1) * maxY;
+    noBtn.style.transition = 'transform 0.3s cubic-bezier(.17,.67,.35,1.2)';
+    noBtn.style.position = 'relative';
+    noBtn.style.transform = `translate(${randX}px, ${randY}px)`;
+  }
+
+  function sayYes(){
+    document.getElementById('proposalBtns').style.display='none';
+    document.getElementById('proposalResponse').style.display='block';
+    burstHearts();
+  }
+
+  function burstHearts(){
+    const burst = document.getElementById('heartBurst');
+    burst.classList.add('active');
+    for(let i=0;i<20;i++){
+      const h = document.createElement('div');
+      h.className='fly-heart';
+      h.textContent=['💕','🌸','💗','🌷','💖'][i%5];
+      h.style.left = Math.random()*100+'vw';
+      h.style.bottom = '10vh';
+      h.style.animationDelay = Math.random()*1+'s';
+      burst.appendChild(h);
+    }
+    setTimeout(()=>{
+      burst.classList.remove('active');
+      burst.innerHTML='';
+    },3000);
+  }
+</script>
+</body>
+</html>
